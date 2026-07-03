@@ -1,10 +1,15 @@
-import { Box } from "@mui/material";
-import { Outlet } from "react-router-dom";
+import { Box, Button } from "@mui/material";
+import { Outlet, useNavigate } from "react-router-dom";
+
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import HomeIcon from "@mui/icons-material/Home";
 
 import Sidebar from "../components/Sidebar";
 import Navbar from "../components/Navbar";
 
 function DashboardLayout() {
+  const navigate = useNavigate();
+
   return (
     <Box
       sx={{
@@ -36,6 +41,33 @@ function DashboardLayout() {
             overflowY: "auto",
           }}
         >
+          {/* Navigation Buttons */}
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              mb: 3,
+            }}
+          >
+            <Button
+              variant="contained"
+              color="primary"
+              startIcon={<ArrowBackIcon />}
+              onClick={() => navigate(-1)}
+            >
+              Back
+            </Button>
+
+            <Button
+              variant="contained"
+              color="success"
+              startIcon={<HomeIcon />}
+              onClick={() => navigate("/dashboard")}
+            >
+              Home
+            </Button>
+          </Box>
+
           <Outlet />
         </Box>
       </Box>

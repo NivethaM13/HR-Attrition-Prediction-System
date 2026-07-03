@@ -7,48 +7,56 @@ import {
   Typography,
   Divider,
 } from "@mui/material";
-import RecommendIcon from "@mui/icons-material/Recommend";
-import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
-import DashboardIcon from "@mui/icons-material/Dashboard";
-import PeopleIcon from "@mui/icons-material/People";
-import UploadFileIcon from "@mui/icons-material/UploadFile";
-import BadgeIcon from "@mui/icons-material/Badge";
-import SecurityIcon from "@mui/icons-material/Security";
-import HistoryIcon from "@mui/icons-material/History";
-import AssessmentIcon from "@mui/icons-material/Assessment";
-import LogoutIcon from "@mui/icons-material/Logout";
-import HubIcon from "@mui/icons-material/Hub";
-import SyncIcon from "@mui/icons-material/Sync";
-import PieChartIcon from "@mui/icons-material/PieChart";
+
+import {
+  Dashboard,
+  People,
+  Badge,
+  Hub,
+  Sync,
+  Description,
+  CleaningServices,
+  AutoFixHigh,
+  Tune,
+  Engineering,
+  Forest,
+  Bolt,
+  PieChart,
+  TrendingUp,
+  GridView,
+  Recommend,
+  WorkspacePremium,
+  NotificationsActive,
+  Security,
+  Search,
+  PlayArrow,
+  SmartToy,
+  Timeline,
+  CompareArrows,
+  Psychology,
+  WarningAmber,
+  Insights,
+  Assessment,
+  UploadFile,
+  History,
+  Logout,
+} from "@mui/icons-material";
 
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
-import DescriptionIcon from "@mui/icons-material/Description";
-
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
-
-import GridViewIcon from "@mui/icons-material/GridView";
-
-import CleaningServicesIcon from "@mui/icons-material/CleaningServices";
-import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
-import TuneIcon from "@mui/icons-material/Tune";
-
-import PsychologyIcon from "@mui/icons-material/Psychology";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import EngineeringIcon from "@mui/icons-material/Engineering";
-import TimelineIcon from "@mui/icons-material/Timeline";
-import ForestIcon from "@mui/icons-material/Forest";
-import SearchIcon from "@mui/icons-material/Search";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import SmartToyIcon from "@mui/icons-material/SmartToy";
-import NotificationsActiveIcon from "@mui/icons-material/NotificationsActive";
-import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
-import InsightsIcon from "@mui/icons-material/Insights";
-import BoltIcon from "@mui/icons-material/Bolt";
-
 
 function Sidebar() {
   const navigate = useNavigate();
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const role = user?.role_id;
+
+  const isAdmin = role === 1;
+  const isHRManager = role === 2;
+  const isHRAnalyst = role === 3;
+  const isDepartmentManager = role === 4;
+  const isViewer = role === 5;
 
   const logout = async () => {
     try {
@@ -59,16 +67,207 @@ function Sidebar() {
           params: { token },
         });
       }
-    } catch (error) {
-      console.error("Logout Error:", error);
-    } finally {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      navigate("/");
+    } catch (err) {
+      console.log(err);
     }
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    navigate("/");
   };
 
-  return (
+  const menuItems = [
+    {
+      text: "Dashboard",
+      icon: <Dashboard />,
+      path: "/dashboard",
+      roles: [1, 2, 3, 4, 5],
+    },
+    {
+      text: "Employees",
+      icon: <People />,
+      path: "/employees",
+      roles: [1, 2, 4],
+    },
+    {
+      text: "Roles",
+      icon: <Badge />,
+      path: "/roles",
+      roles: [1],
+    },
+    {
+      text: "HRMS Integration",
+      icon: <Hub />,
+      path: "/hrms",
+      roles: [1, 2],
+    },
+    {
+      text: "Employee Upload",
+      icon: <UploadFile />,
+      path: "/employee-upload",
+      roles: [1, 2],
+    },
+    {
+      text: "Import Logs",
+      icon: <Description />,
+      path: "/import-logs",
+      roles: [1, 2],
+    },
+    {
+      text: "Data Refresh",
+      icon: <Sync />,
+      path: "/data-refresh",
+      roles: [1, 2],
+    },
+    {
+      text: "Data Cleaning",
+      icon: <CleaningServices />,
+      path: "/data-cleaning",
+      roles: [1, 2],
+    },
+    {
+      text: "Missing Values",
+      icon: <AutoFixHigh />,
+      path: "/missing-values",
+      roles: [1, 2],
+    },
+    {
+      text: "Data Normalization",
+      icon: <Tune />,
+      path: "/data-normalization",
+      roles: [1, 2],
+    },
+    {
+      text: "Feature Engineering",
+      icon: <Engineering />,
+      path: "/feature-engineering",
+      roles: [1, 2],
+    },
+    {
+      text: "Model Training",
+      icon: <SmartToy />,
+      path: "/model-training",
+      roles: [1, 2],
+    },
+    {
+      text: "Logistic Regression",
+      icon: <Timeline />,
+      path: "/logistic-regression",
+      roles: [1, 2, 3],
+    },
+    {
+      text: "Random Forest",
+      icon: <Forest />,
+      path: "/random-forest",
+      roles: [1, 2, 3],
+    },
+    {
+      text: "XGBoost",
+      icon: <Bolt />,
+      path: "/xgboost",
+      roles: [1, 2, 3],
+    },
+
+        {
+      text: "Model Comparison",
+      icon: <CompareArrows />,
+      path: "/model-comparison",
+      roles: [1, 2, 3],
+    },
+    {
+      text: "Attrition Prediction",
+      icon: <Psychology />,
+      path: "/attrition-engine",
+      roles: [1, 2, 3],
+    },
+    {
+      text: "Risk Score",
+      icon: <WarningAmber />,
+      path: "/risk-score",
+      roles: [1, 2, 3],
+    },
+    {
+      text: "Risk Visualization",
+      icon: <PieChart />,
+      path: "/risk-visualization",
+      roles: [1, 2, 3, 5],
+    },
+    {
+      text: "Attrition Trends",
+      icon: <TrendingUp />,
+      path: "/attrition-trends",
+      roles: [1, 2, 3, 5],
+    },
+    {
+      text: "Heatmap Dashboard",
+      icon: <GridView />,
+      path: "/heatmap-dashboard",
+      roles: [1, 2, 3, 5],
+    },
+    {
+      text: "Executive Dashboard",
+      icon: <Insights />,
+      path: "/executive-dashboard",
+      roles: [1, 2, 4],
+    },
+    {
+      text: "Retention Recommendation",
+      icon: <Recommend />,
+      path: "/retention-recommendation",
+      roles: [1, 2, 4],
+    },
+    {
+      text: "Salary & Promotion",
+      icon: <WorkspacePremium />,
+      path: "/salary-promotion",
+      roles: [1, 2],
+    },
+    {
+      text: "Pipeline Monitor",
+      icon: <PlayArrow />,
+      path: "/pipeline-monitor",
+      roles: [1, 2],
+    },
+    {
+      text: "Outlier Detection",
+      icon: <Search />,
+      path: "/outlier-detection",
+      roles: [1, 2],
+    },
+    {
+      text: "Notifications",
+      icon: <NotificationsActive />,
+      path: "/notifications",
+      roles: [1, 2, 3, 4, 5],
+    },
+    {
+      text: "Reports",
+      icon: <Assessment />,
+      path: "/reports",
+      roles: [1, 2, 3, 5],
+    },
+    {
+      text: "Security",
+      icon: <Security />,
+      path: "/security",
+      roles: [1],
+    },
+    {
+      text: "Sessions",
+      icon: <Security />,
+      path: "/sessions",
+      roles: [1],
+    },
+    {
+      text: "History",
+      icon: <History />,
+      path: "/history",
+      roles: [1],
+    },
+  ];
+
+    return (
     <Box
       sx={{
         width: 260,
@@ -87,347 +286,40 @@ function Sidebar() {
           variant="body2"
           sx={{ color: "#94A3B8" }}
         >
-          Admin Panel
+          {isAdmin && "Administrator"}
+          {isHRManager && "HR Manager"}
+          {isHRAnalyst && "HR Analyst"}
+          {isDepartmentManager && "Department Manager"}
+          {isViewer && "Viewer"}
         </Typography>
       </Box>
 
       <Divider sx={{ bgcolor: "#334155" }} />
 
-      {/* Menu */}
       <List>
-
-        <ListItemButton onClick={() => navigate("/dashboard")}>
-          <ListItemIcon>
-            <DashboardIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="Dashboard" />
-        </ListItemButton>
-
-        <ListItemButton onClick={() => navigate("/employees")}>
-          <ListItemIcon>
-            <PeopleIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="Employees" />
-        </ListItemButton>
-
-        <ListItemButton onClick={() => navigate("/roles")}>
-          <ListItemIcon>
-            <BadgeIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="Roles" />
-        </ListItemButton>
-
-        <ListItemButton onClick={() => navigate("/hrms")}>
-          <ListItemIcon>
-            <HubIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="HRMS Integration" />
-        </ListItemButton>
-
-        <ListItemButton component={Link} to="/data-refresh">
-          <ListItemIcon>
-            <SyncIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="Data Refresh" />
-        </ListItemButton>
-
-
-        <ListItemButton
-  component={Link}
-  to="/import-logs"
->
-  <ListItemIcon>
-    <DescriptionIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Import Logs" />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/data-cleaning"
->
-  <ListItemIcon>
-    <CleaningServicesIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Data Cleaning" />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/missing-values"
->
-  <ListItemIcon>
-    <AutoFixHighIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Missing Values" />
-</ListItemButton>
-
-<ListItemButton
-  component={Link}
-  to="/data-normalization"
->
-  <ListItemIcon>
-    <TuneIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Data Normalization" />
-</ListItemButton>
-
-<ListItemButton
-  component={Link}
-  to="/feature-engineering"
->
-  <ListItemIcon>
-    <EngineeringIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Feature Engineering" />
-</ListItemButton>
-
-<ListItemButton
-  component={Link}
-  to="/random-forest"
->
-  <ListItemIcon>
-    <ForestIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Random Forest" />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/xgboost"
->
-  <ListItemIcon>
-    <BoltIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="XGBoost" />
-</ListItemButton>
-
-
-<ListItemButton
-    component={Link}
-    to="/risk-visualization"
->
-    <ListItemIcon>
-        <PieChartIcon sx={{ color: "#fff" }} />
-    </ListItemIcon>
-
-    <ListItemText primary="Risk Visualization" />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/attrition-trends"
->
-  <ListItemIcon>
-    <TrendingUpIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText
-    primary="Attrition Trends"
-  />
-</ListItemButton>
-
-<ListItemButton
-  component={Link}
-  to="/heatmap-dashboard"
->
-  <ListItemIcon>
-    <GridViewIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText
-    primary="Heatmap Dashboard"
-  />
-</ListItemButton>
-
-
-<ListItemButton
-    component={Link}
-    to="/retention-recommendation"
->
-    <ListItemIcon>
-        <RecommendIcon sx={{ color: "#fff" }} />
-    </ListItemIcon>
-
-    <ListItemText
-        primary="Retention Recommendation"
-    />
-</ListItemButton>
-
-<ListItemButton
-    component={Link}
-    to="/salary-promotion"
->
-    <ListItemIcon>
-        <WorkspacePremiumIcon sx={{ color: "#fff" }} />
-    </ListItemIcon>
-
-    <ListItemText
-        primary="Salary & Promotion"
-    />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/notifications"
->
-  <ListItemIcon>
-    <NotificationsActiveIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText
-    primary="Notifications"
-  />
-</ListItemButton>
-
-
-
-
-<ListItemButton
-  component={Link}
-  to="/outlier-detection"
->
-  <ListItemIcon>
-    <SearchIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Outlier Detection" />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/pipeline-monitor"
->
-  <ListItemIcon>
-    <PlayArrowIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Pipeline Monitor" />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/model-training"
->
-  <ListItemIcon>
-    <SmartToyIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Model Training" />
-</ListItemButton>
-
-<ListItemButton
-  component={Link}
-  to="/logistic-regression"
->
-  <ListItemIcon>
-    <TimelineIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Logistic Regression" />
-</ListItemButton>
-
-
-<ListItemButton
-  component={Link}
-  to="/model-comparison"
->
-  <ListItemIcon>
-    <CompareArrowsIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Model Comparison" />
-</ListItemButton>
-
-<ListItemButton
-  component={Link}
-  to="/attrition-engine"
->
-  <ListItemIcon>
-    <PsychologyIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Attrition Prediction" />
-</ListItemButton>
-
-<ListItemButton
-  component={Link}
-  to="/risk-score"
->
-  <ListItemIcon>
-    <WarningAmberIcon sx={{ color: "#fff" }} />
-  </ListItemIcon>
-
-  <ListItemText primary="Risk Scoring" />
-</ListItemButton>
-
-<ListItemButton
-    component={Link}
-    to="/executive-dashboard"
->
-    <ListItemIcon>
-        <InsightsIcon sx={{ color: "#fff" }} />
-    </ListItemIcon>
-
-    <ListItemText
-        primary="Executive Dashboard"
-    />
-</ListItemButton>
-
-
-
-
-        <ListItemButton onClick={() => navigate("/sessions")}>
-          <ListItemIcon>
-            <SecurityIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="Sessions" />
-        </ListItemButton>
-
-        <ListItemButton onClick={() => navigate("/employee-upload")}>
-          <ListItemIcon>
-            <UploadFileIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="Employee Upload" />
-        </ListItemButton>
-
-        <ListItemButton onClick={() => navigate("/history")}>
-          <ListItemIcon>
-            <HistoryIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="History" />
-        </ListItemButton>
-
-        <ListItemButton onClick={() => navigate("/analytics")}>
-          <ListItemIcon>
-            <AssessmentIcon sx={{ color: "#fff" }} />
-          </ListItemIcon>
-          <ListItemText primary="Analytics" />
-        </ListItemButton>
-
+        {menuItems
+          .filter((item) => item.roles.includes(role))
+          .map((item) => (
+            <ListItemButton
+              key={item.path}
+              component={Link}
+              to={item.path}
+            >
+              <ListItemIcon sx={{ color: "#fff" }}>
+                {item.icon}
+              </ListItemIcon>
+
+              <ListItemText primary={item.text} />
+            </ListItemButton>
+          ))}
       </List>
 
       <Divider sx={{ bgcolor: "#334155", mt: 2 }} />
 
-      {/* Logout */}
       <List>
         <ListItemButton onClick={logout}>
           <ListItemIcon>
-            <LogoutIcon sx={{ color: "#EF4444" }} />
+            <Logout sx={{ color: "#EF4444" }} />
           </ListItemIcon>
 
           <ListItemText

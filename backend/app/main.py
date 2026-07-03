@@ -44,6 +44,10 @@ from app.routes.xgboost_route import (
     router as xgboost_router,
 )
 
+from app.routes.security_route import (
+    router as security_router,
+)
+
 from app.routes.model_comparison_route import (
     router as model_comparison_router,
 )
@@ -69,6 +73,11 @@ from app.routes.salary_promotion_route import (
 from app.routes.notification_route import (
     router as notification_router,
 )
+
+from app.routes.report_route import (
+    router as report_router,
+)
+
 
 from app.routes.attrition_trends_route import (
     router as attrition_trends_router,
@@ -124,7 +133,9 @@ app.include_router(model_comparison_router)
 app.include_router(risk_score_router)
 app.include_router(attrition_prediction_router)
 app.include_router(xgboost_router)
+app.include_router(report_router)
 
+app.include_router(security_router)
 app.include_router(salary_promotion_router)
 app.include_router(notification_router)
 app.include_router(random_forest_router)

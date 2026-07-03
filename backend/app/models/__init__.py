@@ -43,3 +43,7 @@ from .retention_recommendation_model import RetentionRecommendation
 from .salary_promotion_model import SalaryPromotionRecommendation
 
 from .notification_model import Notification
+
+from .report_model import Report
+
+from .audit_log_model import AuditLog
